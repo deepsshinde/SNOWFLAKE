@@ -1,161 +1,528 @@
-bro so i was studying for snowflake snowpro certifiction from this video: [https://youtu.be/EpnptFl6Z4s?si=a0Ni28P-GavUTBKi](https://youtu.be/EpnptFl6Z4s?si=a0Ni28P-GavUTBKi)
+# Snowflake Fundamentals: Introduction, Architecture & Editions
 
+## 1. Introduction to Snowflake
 
-and this is what i've covered in an hors maybe:
-The most important thing  - why do we even need SNowflake???\
-so the traditional databases are very rigid(difficult to change/manage), expensive and didnt play well with the cloud and to manage this tbs of data this was complex and not helpful.\
-That's where the snowflake came into picture.\
-Also in traditional databases if the data size is big we need more compute power and which was expensive and we had to purchase the extra storage and compute. so in snowfake we can purchase what we need and not for just in case thing. so in snowflake we can pay as we are using the services and we can scale up and scale down the computation as per the data's size, so this is flexible and we are paying only what  we are using. so this is known as DECOUPLING.\
-the second thing in the traditional database all the data was shared so for example if marketting team wanted to run some dashboards on the marketting data the compute power for all the data was required because of shared thing and it slows down the system. but in snowflake it provides diffeent clusters for different data. like there will different cluster for the marketting data, different cluster for enduser data and likewise so it reduces the compute power and also makes the system fast becasue we're not running wntire data but only the cluster from which we want specific results. those clusters works simulateneously without slowing the system.\
-And there are alot more problems snowflake has solved.\
-\
-\
-\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\
-ARCHITECTURES - Snowflake follows a hybrid architecture.(shared disk + shared nothing)\
-1\. Shared Disk and Shared Nothing Architecture: \
-&#x20; i. Shared Disk Architecture -  In this all the nodes share the same disk and each node has it's private compute and memory. Single disk is shared by multiple nodes. ONly one disk is there. The limitation is Harder to grow and it slows down the system.\
-&#x20; ii. Shared nothing - 1 disk = 1 node. each node has its own disk which reduces the need of exntesive coordination because every node has its own data. Harder to swap/share information with other nodes.\
-\===========SNOWFLAKE ARCHITECTURE============\
-\
-\# Snowflake AI Data Cloud Architecture\
-\
-\`\`\`mermaid\
-flowchart TB\
-&#x20;   subgraph VPC["VPC (Virtual Private Cloud)"]\
-\
-&#x20;       subgraph CS["Cloud Services"]\
-&#x20;           AUTH["Authentication & Access Control"]\
-\
-&#x20;           subgraph COMPONENTS["Cloud Services Components"]\
-&#x20;               IM["Infrastructure Manager"]\
-&#x20;               OPT["Optimizer"]\
-&#x20;               MM["Metadata Manager"]\
-&#x20;               SEC["Security"]\
-&#x20;           end\
-\
-&#x20;           AUTH --> COMPONENTS\
-&#x20;       end\
-\
-&#x20;       subgraph QP["Query Processing"]\
-&#x20;           WH1["Virtual Warehouse 1\<br/>(Compute)"]\
-&#x20;           WH2["Virtual Warehouse 2\<br/>(Compute)"]\
-&#x20;           WH3["Virtual Warehouse 3\<br/>(Compute)"]\
-&#x20;       end\
-\
-&#x20;       subgraph DS["Database Storage"]\
-&#x20;           DB1[("Database 1")]\
-&#x20;           DB2[("Database 2")]\
-&#x20;           DB3[("Database 3")]\
-&#x20;           DB4[("Database 4")]\
-&#x20;       end\
-\
-&#x20;       CS --> QP\
-&#x20;       QP --> DS\
-&#x20;   end\
-\`\`\`\
-\
-There are three layers in snowflake ai data cloud architecture.\
-&#x20; 1\. Database Storage Layer - This is similar to share disk archi. it uses central repo for persisted data, accessible from all nodes in the platform.\
-&#x20; 2\. Query Processing Layer - Similar to shared nothing archi. every warehouse is having its own data so it proccesses queries parallelly so every node is having their seerate data and it processes the data parallelly.\
-&#x20; 3\. Cloud Service Layer - Provides all the services that coordinates activities across snowflake. all the metadata, accesses, authorization and everthing is managed by this layer. this is the brain of snowflake. it manges all the proccess in very optimized manner. following are some common services -\
-&#x20;          i. Infrastructure Manager, ii. Optimizer, iii. Metdata Manager, iv. Security, v. Regulatory compliance, vi. Query parsin and optimization, vii. Snowflak horizon part.\
-\
-\
-\===========SNOWFLAKE EDITIONS===============(1 or 2 questions from this edition thing)\
-&#x20; 1\. Standard - Complete sql data warehouse, secure data sharing across regions/clusters.clouds, 1 day of time travel, Always on enterprise grade encryption in transit and at rest, customer dedicated virtual warehouses, federated authentication, database replication.\
-&#x20; 2\. Premier+ - Multi cluster warehouse, upto 90 days time travel, Annual rekey of all encryted data, aws private link available for extraa fee.\
-&#x20; 3\. Enterprise+ - HIPAA Support, PCI Compliance, Tri-Secret secure using customer-managed keys, aws private link support, enhanced security olicy, database failover and failback for business continuity\
-&#x20; 4\. Business critical+ - Customer dedicated metadata store, additional operational visibility, customer dedicated virtual serversw wherever the encryption key is in memory.\
-\
-\==============5 catgories of snowflake features==================\
-\
-1\. Scaling and perfomance -                                                                                   to handle 100s of users simultaneously  - Multi cluster warehouses - Enterprise Edition\
-2\. Data Protection(History)\
-3\. Governance and Security\
-4\. High Security and Compliance\
-5\. Business Continuity\
-\
-&#x20;  \
-\# Snowflake Features & Minimum Editions\
-\
-\`\`\`mermaid\
-flowchart TB\
-\
-&#x20;   A["SNOWFLAKE FEATURES & EDITIONS"]\
-\
-&#x20;   A --> B["1. SCALING & PERFORMANCE"]\
-&#x20;   A --> C["2. DATA PROTECTION & HISTORY"]\
-&#x20;   A --> D["3. GOVERNANCE & SECURITY"]\
-&#x20;   A --> E["4. HIGH SECURITY & COMPLIANCE"]\
-&#x20;   A --> F["5. BUSINESS CONTINUITY"]\
-\
-&#x20;   B --> B1["Handle 100s of users simultaneously"]\
-&#x20;   B --> B2["Speed up point-lookup queries"]\
-&#x20;   B --> B3["Speed up frequent complex aggregations"]\
-&#x20;   B --> B4["Automatically boost power for heavy queries"]\
-\
-&#x20;   B1 --> B11["Multi-cluster Warehouses"]\
-&#x20;   B2 --> B12["Search Optimization Service"]\
-&#x20;   B3 --> B13["Materialized Views"]\
-&#x20;   B4 --> B14["Query Acceleration Service"]\
-\
-&#x20;   B11 --> BE["Enterprise"]\
-&#x20;   B12 --> BE\
-&#x20;   B13 --> BE\
-&#x20;   B14 --> BE\
-\
-&#x20;   C --> C1["24 hours of undo history"]\
-&#x20;   C --> C2["Up to 90 days of undo history"]\
-&#x20;   C --> C3["Recover data after Time Travel expires"]\
-\
-&#x20;   C1 --> C11["Standard Time Travel"]\
-&#x20;   C2 --> C12["Extended Time Travel"]\
-&#x20;   C3 --> C13["Fail-safe (7 days)"]\
-\
-&#x20;   C11 --> CS["Standard"]\
-&#x20;   C12 --> CE["Enterprise"]\
-&#x20;   C13 --> CA["All Editions"]\
-\
-&#x20;   D --> D1["Hide sensitive data (SSNs, Emails)"]\
-&#x20;   D --> D2["Restrict rows based on user role"]\
-&#x20;   D --> D3["See who accessed what data and when"]\
-\
-&#x20;   D1 --> D11["Column-level Security (Masking)"]\
-&#x20;   D2 --> D12["Row-level Security"]\
-&#x20;   D3 --> D13["Access History (Account Usage)"]\
-\
-&#x20;   D11 --> DE["Enterprise"]\
-&#x20;   D12 --> DE\
-&#x20;   D13 --> DE\
-\
-&#x20;   E --> E1["Store medical (PHI) or credit card (PCI) data"]\
-&#x20;   E --> E2["Use Private Link (AWS/Azure/GCP)"]\
-&#x20;   E --> E3["Control encryption with your own keys"]\
-\
-&#x20;   E1 --> E11["HIPAA / PCI-DSS Support"]\
-&#x20;   E2 --> E12["Private Connectivity"]\
-&#x20;   E3 --> E13["Tri-Secret Secure"]\
-\
-&#x20;   E11 --> EB["Business Critical"]\
-&#x20;   E12 --> EB\
-&#x20;   E13 --> EB\
-\
-&#x20;   F --> F1["Sync databases across regions"]\
-&#x20;   F --> F2["Failover entire account if a region fails"]\
-\
-&#x20;   F1 --> F11["Database Replication"]\
-&#x20;   F2 --> F12["Account Failover & Failback"]\
-\
-&#x20;   F11 --> FS["Standard"]\
-&#x20;   F12 --> FB["Business Critical"]\
-\
-&#x20;   classDef category fill:#1F4E79,color:#fff,stroke:#163A5C\
-&#x20;   classDef feature fill:#DCEEFF,color:#17365D,stroke:#4682B4\
-&#x20;   classDef edition fill:#DFF0D8,color:#245B25,stroke:#548B54\
-\
-&#x20;   class B,C,D,E,F category\
-&#x20;   class B11,B12,B13,B14,C11,C12,C13,D11,D12,D13,E11,E12,E13,F11,F12 feature\
-&#x20;   class BE,CS,CE,CA,DE,EB,FS,FB edition\
-\`\`\`\
+### What is Snowflake?
 
-so can you help me in better n simple language if i've understood the concepts correctly!!!
+Snowflake is a cloud-based data platform used for storing, processing, managing and analyzing large amounts of data.
+
+It provides a fully managed service, meaning Snowflake manages most of the underlying infrastructure, maintenance and software updates.
+
+Snowflake runs on major cloud platforms:
+- Amazon Web Services (AWS)
+- Microsoft Azure
+- Google Cloud Platform (GCP)
+
+### Why do we need Snowflake?
+
+Traditional data warehouses often faced challenges such as:
+
+1. **Infrastructure Management:** Organizations had to manage hardware, servers and database infrastructure.
+2. **Scalability:** Increasing storage and computing capacity could be expensive and complicated.
+3. **Performance:** Multiple users running resource-intensive queries could compete for computing resources.
+4. **Maintenance:** Upgrades, configuration and infrastructure management required additional effort.
+5. **Cost:** Organizations sometimes had to provision resources for expected future demand.
+
+Snowflake addresses many of these challenges through its cloud-native architecture.
+
+### Key advantages of Snowflake
+
+- Fully managed cloud data platform.
+- Independent scaling of storage and compute.
+- Consumption-based pricing.
+- Automatic infrastructure management.
+- Support for structured and semi-structured data.
+- Independent virtual warehouses for workload isolation.
+- Parallel query processing.
+- Secure data sharing.
+
+---
+
+## 2. Decoupling of Storage and Compute
+
+### What is Decoupling?
+
+Decoupling means separating two components that traditionally worked closely together:
+
+1. Storage
+2. Compute
+
+**Storage:** Responsible for storing data.
+
+**Compute:** Responsible for processing data and executing queries.
+
+### How does Snowflake implement decoupling?
+
+Snowflake separates its storage and compute resources.
+
+For example:
+
+Imagine a company stores 10 TB of data in Snowflake.
+
+- The data is stored in the database storage layer.
+- A small virtual warehouse can execute simple queries.
+- A larger virtual warehouse can execute complex queries.
+- Multiple warehouses can access the same underlying stored data.
+
+We can scale compute resources independently without having to increase storage capacity.
+
+Similarly, increasing storage does not require increasing compute capacity.
+
+### Benefits
+
+- Independent scaling of storage and compute.
+- Better resource utilization.
+- Flexible workload management.
+- Reduced need to provision unnecessary compute resources.
+- Better cost management.
+
+### Important point
+
+Snowflake follows a consumption-based pricing model.
+
+Compute usage is charged based on warehouse consumption, while storage and other services have their own associated charges.
+
+Suspending a warehouse stops its ongoing warehouse compute consumption, but does not stop storage charges.
+
+**Remember:** Decoupling = Storage and Compute can scale independently.
+
+---
+
+## 3. Virtual Warehouses and Compute Isolation
+
+### What is a Virtual Warehouse?
+
+A Virtual Warehouse is a cluster of compute resources in Snowflake.
+
+It provides the computing power required to execute SQL queries and perform data processing.
+
+A virtual warehouse does NOT store a separate copy of the company's database.
+
+Instead, multiple virtual warehouses can access the same underlying persisted data.
+
+### Example: Department-wise workloads
+
+Imagine a company has one Snowflake database containing:
+
+- CUSTOMER_DATA
+- SALES_DATA
+- MARKETING_DATA
+- FINANCE_DATA
+
+The company creates three virtual warehouses:
+
+| Virtual Warehouse | Workload |
+|---|---|
+| Marketing_WH | Marketing dashboards |
+| Sales_WH | Sales reports |
+| Finance_WH | Financial analysis |
+
+All three warehouses can access the same database and tables, depending on their permissions.
+
+However, each warehouse has independent compute resources.
+
+### What is Compute Isolation?
+
+Compute Isolation means that different virtual warehouses operate using separate compute resources.
+
+For example:
+
+- Marketing executes a complex query on Marketing_WH.
+- Sales executes a report on Sales_WH.
+- Finance executes an aggregation on Finance_WH.
+
+Heavy queries running on one warehouse do not directly consume the compute resources of another warehouse.
+
+### What is a Cluster?
+
+A cluster is a group of compute resources (nodes) working together.
+
+A virtual warehouse is itself a compute cluster.
+
+Snowflake can also create multiple compute clusters within a multi-cluster virtual warehouse to handle higher concurrency.
+
+**Important distinction:**
+
+- Database = Organizes and references stored data.
+- Virtual Warehouse = Provides compute resources.
+- Compute Cluster = Group of compute nodes working together.
+- Multi-cluster Warehouse = One virtual warehouse configured with multiple compute clusters.
+
+---
+
+## 4. Snowflake's Hybrid Architecture
+
+Snowflake uses a hybrid architecture combining:
+
+1. Shared Disk Architecture
+2. Shared Nothing Architecture
+
+### 4.1 Shared Disk Architecture
+
+In a Shared Disk Architecture:
+
+- Multiple compute nodes access the same central storage.
+- Each node has its own CPU and memory.
+- Data is centrally stored.
+- Multiple nodes can access the same data.
+
+**Example:**
+
+Imagine multiple employees accessing files stored on a shared company drive.
+
+Each employee has their own computer, but everyone accesses the same central files.
+
+**Advantages:**
+- Centralized data storage.
+- Easier data management.
+- Shared access to persisted data.
+
+**Challenges:**
+- Shared resources can become bottlenecks.
+- Scaling and coordination can become challenging depending on the architecture.
+
+### 4.2 Shared Nothing Architecture
+
+In a Shared Nothing Architecture:
+
+- Each compute node has its own CPU.
+- Each node has its own memory.
+- Each node has its own local storage.
+- Data is distributed across different nodes.
+- Nodes process their respective portions of data.
+
+**Example:**
+
+Imagine dividing a large project among five employees.
+
+Each employee has their own files and computer and works on an assigned portion.
+
+The results are combined when the complete project is needed.
+
+**Advantages:**
+- Distributed processing.
+- Independent node resources.
+- Horizontal scalability.
+
+**Challenges:**
+- Coordination is required between nodes.
+- Data movement can be necessary when queries involve data across multiple nodes.
+
+### 4.3 Snowflake's Hybrid Approach
+
+Snowflake combines the advantages of both architectures.
+
+| Architecture | Snowflake implementation |
+|---|---|
+| Shared Disk | Centralized persistent data storage |
+| Shared Nothing | Independent MPP compute clusters |
+
+This provides:
+
+- Centralized storage management.
+- Independent compute resources.
+- Distributed query processing.
+- Better scalability and workload isolation.
+
+**Remember:** Shared Disk = Shared central storage.
+
+Shared Nothing = Independent compute nodes and distributed local data.
+
+Snowflake = Hybrid of both.
+
+---
+
+## 5. Snowflake Architecture: Three Layers
+
+Snowflake consists of three main architectural layers.
+
+### 5.1 Database Storage Layer
+
+This layer is responsible for storing data.
+
+Responsibilities:
+
+- Stores structured and semi-structured data.
+- Manages persisted data.
+- Organizes data into optimized storage structures.
+- Uses compression to optimize storage.
+- Maintains metadata related to stored data.
+
+Snowflake manages the underlying storage infrastructure.
+
+**Example:**
+
+A company stores customer, sales and transaction records in Snowflake.
+
+These records are maintained in the database storage layer.
+
+### 5.2 Compute Layer (Query Processing Layer)
+
+This layer is responsible for executing queries and processing data.
+
+It uses Virtual Warehouses.
+
+Responsibilities:
+
+- Executes SQL queries.
+- Processes data.
+- Performs aggregations and transformations.
+- Supports massively parallel processing (MPP).
+- Provides independent compute resources.
+
+**Example:**
+
+A user executes:
+
+```sql
+SELECT SUM(SALES_AMOUNT)
+FROM SALES;
+```
+
+The virtual warehouse provides the computing resources needed to execute the query.
+
+Different warehouses can execute different workloads simultaneously.
+
+### 5.3 Cloud Services Layer
+
+This is the coordination and management layer of Snowflake.
+
+It manages services required to operate the platform.
+
+Responsibilities include:
+
+- Authentication.
+- Access control.
+- Security.
+- Metadata management.
+- Query parsing.
+- Query optimization.
+- Infrastructure coordination.
+- Regulatory compliance.
+
+Some important components and services include:
+
+1. Authentication and Access Control
+2. Query Parser
+3. Query Optimizer
+4. Metadata Manager
+5. Infrastructure Manager
+6. Snowflake Horizon
+
+**Example:**
+
+When a user submits a SQL query:
+
+1. Snowflake authenticates the user.
+2. It checks the user's permissions.
+3. The query is parsed and optimized.
+4. The appropriate virtual warehouse executes the query.
+5. The results are returned to the user.
+
+### Quick Revision
+
+| Layer | Main Responsibility |
+|---|---|
+| Database Storage | Stores data |
+| Compute | Executes queries |
+| Cloud Services | Coordinates and manages Snowflake |
+
+**Memory trick:**
+
+Storage = Where data lives.
+
+Compute = Where data gets processed.
+
+Cloud Services = The brain coordinating everything.
+
+---
+
+## 6. Snowflake Editions
+
+Snowflake offers different editions to meet different organizational requirements.
+
+The main editions to understand are:
+
+### 6.1 Standard Edition
+
+The introductory edition.
+
+Provides core Snowflake capabilities, including:
+
+- Standard SQL support.
+- Virtual Warehouses.
+- Automatic data encryption.
+- Standard Time Travel (up to 1 day).
+- Standard Fail-safe (7 days).
+- Core data sharing capabilities.
+- Database replication capabilities.
+
+### 6.2 Enterprise Edition
+
+Includes all Standard Edition features along with additional enterprise-level capabilities.
+
+Important features:
+
+- Multi-cluster Virtual Warehouses.
+- Extended Time Travel (up to 90 days).
+- Materialized Views.
+- Search Optimization Service.
+- Query Acceleration Service.
+- Column-level security.
+- Row-level security.
+
+### 6.3 Business Critical Edition
+
+Designed for organizations handling highly sensitive data and requiring enhanced security and business continuity.
+
+Important capabilities:
+
+- All Enterprise Edition features.
+- Enhanced data protection.
+- Support for HIPAA and HITRUST CSF requirements.
+- Account failover and failback.
+- Additional security and compliance capabilities.
+
+### 6.4 Virtual Private Snowflake (VPS)
+
+Designed for organizations requiring a higher level of isolation.
+
+It provides dedicated Snowflake environments with additional isolation and control.
+
+It is particularly relevant for organizations with strict security, privacy and regulatory requirements.
+
+**Important:** VPS is a separate offering, not simply another name for Business Critical.
+
+---
+
+## 7. Important Snowflake Features and Their Minimum Editions
+
+For certification preparation, understand what each feature does and which edition supports it.
+
+### 7.1 Scaling and Performance
+
+| Feature | Purpose | Minimum Edition |
+|---|---|---|
+| Multi-cluster Warehouses | Handles high numbers of concurrent users | Enterprise |
+| Search Optimization Service | Improves supported selective lookup queries | Enterprise |
+| Materialized Views | Stores precomputed query results | Enterprise |
+| Query Acceleration Service | Accelerates eligible resource-intensive queries | Enterprise |
+
+### 7.2 Data Protection and History
+
+| Feature | Purpose | Minimum Edition |
+|---|---|---|
+| Standard Time Travel | Access historical data for up to 1 day | Standard |
+| Extended Time Travel | Access historical data for up to 90 days | Enterprise |
+| Fail-safe | Provides an additional 7-day recovery period | All Editions |
+
+**Important distinction:**
+
+Time Travel and Fail-safe are NOT the same.
+
+- Time Travel allows users to query, restore and clone historical data within the retention period.
+- Fail-safe provides an additional recovery mechanism for historical data, managed by Snowflake.
+
+Fail-safe is not intended as a self-service backup feature.
+
+### 7.3 Governance and Security
+
+| Feature | Purpose | Minimum Edition |
+|---|---|---|
+| Masking Policies | Protect sensitive column values | Enterprise |
+| Row Access Policies | Restrict access to rows based on conditions | Enterprise |
+| Access History | Track data access and usage | Check current feature availability and edition requirements |
+
+### 7.4 High Security and Compliance
+
+| Feature | Purpose | Minimum Edition |
+|---|---|---|
+| HIPAA/HITRUST support for PHI | Supports regulated healthcare workloads | Business Critical |
+| Tri-Secret Secure | Provides additional encryption key control | Business Critical |
+| Private Connectivity | Provides private network connectivity | Check provider and edition requirements |
+
+### 7.5 Business Continuity
+
+| Feature | Purpose | Minimum Edition |
+|---|---|---|
+| Database Replication | Replicates databases across Snowflake accounts | Standard |
+| Account Failover | Supports continuity during an account or regional disruption | Business Critical |
+| Account Failback | Supports returning operations to the primary account | Business Critical |
+
+Note: Always verify feature availability against the current Snowflake documentation before the exam. Some capabilities have additional configuration or service requirements.
+
+---
+
+## 8. Five Important Feature Categories
+
+For easier revision, Snowflake features can be grouped into five categories.
+
+1. **Scaling and Performance**
+   - Multi-cluster Warehouses
+   - Search Optimization
+   - Materialized Views
+   - Query Acceleration
+
+2. **Data Protection and History**
+   - Time Travel
+   - Extended Time Travel
+   - Fail-safe
+
+3. **Governance and Security**
+   - Masking Policies
+   - Row Access Policies
+   - Access History
+
+4. **High Security and Compliance**
+   - HIPAA/HITRUST support
+   - Tri-Secret Secure
+   - Private Connectivity
+
+5. **Business Continuity**
+   - Database Replication
+   - Account Failover
+   - Account Failback
+
+---
+
+## 9. Important Certification Takeaways
+
+| Concept | Remember |
+|---|---|
+| Snowflake Architecture | Hybrid: Shared Disk + Shared Nothing |
+| Architectural Layers | Storage + Compute + Cloud Services |
+| Decoupling | Storage and Compute scale independently |
+| Virtual Warehouse | Independent compute cluster |
+| Compute Isolation | Different warehouses have separate compute resources |
+| Multi-cluster Warehouse | Handles concurrency |
+| Standard Edition | Standard Time Travel up to 1 day |
+| Enterprise Edition | Extended Time Travel up to 90 days |
+| Fail-safe | Additional 7 days |
+| Business Critical | Enhanced security and continuity |
+| VPS | Additional environment isolation |
+
+## 10. Quick Self-Assessment
+
+Before moving to the next topic, make sure you can answer:
+
+1. Why was Snowflake introduced?
+2. What is decoupling?
+3. What is the difference between storage and compute?
+4. What is a Virtual Warehouse?
+5. What is Compute Isolation?
+6. What is the difference between a Virtual Warehouse and a Multi-cluster Warehouse?
+7. Explain Shared Disk Architecture.
+8. Explain Shared Nothing Architecture.
+9. Why does Snowflake use a hybrid architecture?
+10. Explain the three layers of Snowflake architecture.
+11. What is the difference between Time Travel and Fail-safe?
+12. Which edition supports Multi-cluster Warehouses?
+13. Which edition supports Extended Time Travel?
+14. Which edition supports HIPAA-related workloads?
+15. What is the purpose of Account Failover and Failback?
+
+---
+
+**End of Module 01: Snowflake Fundamentals**
+
+Next module: Snowflake Databases, Schemas, Tables and Data Organization.
