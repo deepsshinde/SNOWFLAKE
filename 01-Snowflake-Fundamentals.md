@@ -522,7 +522,136 @@ Before moving to the next topic, make sure you can answer:
 15. What is the purpose of Account Failover and Failback?
 
 ---
+## 11. How Virtual Warehouses Work Internally
 
+### 11.1 Where does Snowflake get its computing power?
+
+Snowflake is a cloud-based data platform that runs on public cloud infrastructure.
+
+It uses cloud providers such as:
+
+- Amazon Web Services (AWS)
+- Microsoft Azure
+- Google Cloud Platform (GCP)
+
+These providers supply the underlying infrastructure, including physical servers, processors, memory, networking and storage.
+
+Snowflake manages this infrastructure and provisions the compute resources required by its services.
+
+Users do not need to purchase, install or manage physical servers.
+
+### 11.2 How does a Virtual Warehouse provide compute resources?
+
+A Virtual Warehouse is a cluster of compute resources provisioned by Snowflake using the underlying cloud infrastructure.
+
+It provides:
+
+1. CPU: Executes computational operations.
+2. Memory (RAM): Holds data and intermediate results during processing.
+3. Temporary storage: Supports processing operations.
+
+These resources are used to execute SQL queries, perform aggregations, process data and execute DML operations.
+
+### 11.3 Where is the actual data stored?
+
+Snowflake maintains centralized persistent storage using the underlying cloud provider's storage infrastructure.
+
+Examples:
+
+- AWS: Amazon S3
+- Azure: Azure Blob Storage
+- GCP: Google Cloud Storage
+
+Standard Snowflake table data is organized into compressed, columnar micro-partitions.
+
+### 11.4 How does a Virtual Warehouse access data?
+
+A Virtual Warehouse accesses the required data from the centralized storage layer.
+
+The general process:
+
+1. A user submits a SQL query.
+2. Cloud Services authenticates the user and checks permissions.
+3. The query is parsed and optimized.
+4. Snowflake uses metadata to identify the relevant micro-partitions.
+5. The execution plan is dispatched to the Virtual Warehouse.
+6. Compute nodes access the required data from storage.
+7. The data is processed using CPU and memory.
+8. The final results are returned to the user.
+
+Snowflake can also cache data locally on warehouse compute resources to reduce repeated access to remote storage.
+
+### 11.5 What are Micro-partitions?
+
+Micro-partitions are automatically managed storage units used by Snowflake to organize table data.
+
+Important characteristics:
+
+- Data is stored in a compressed, columnar format.
+- Each micro-partition contains a subset of table data.
+- Snowflake maintains metadata about the data stored in each micro-partition.
+- Metadata helps Snowflake identify which micro-partitions are relevant to a query.
+
+### 11.6 What is Micro-partition Pruning?
+
+Micro-partition pruning is the process of eliminating unnecessary micro-partitions from query processing using metadata.
+
+Example:
+
+```sql
+SELECT *
+FROM ORDERS
+WHERE ORDER_DATE = '2026-12-10';
+```
+
+If Snowflake identifies that certain micro-partitions do not contain the requested date range, it can skip scanning those partitions.
+
+Benefits:
+
+- Less unnecessary data scanning.
+- Reduced query processing.
+- Improved query performance.
+
+### 11.7 What is Massively Parallel Processing (MPP)?
+
+MPP stands for Massively Parallel Processing.
+
+It is an approach in which a large processing task is distributed across multiple compute nodes.
+
+Each node processes a portion of the work, and intermediate results are combined to produce the final output.
+
+Snowflake uses MPP compute clusters within its Virtual Warehouses.
+
+### 11.8 How does Warehouse Resizing work?
+
+Snowflake allows users to increase or decrease warehouse sizes depending on workload requirements.
+
+Increasing the warehouse size provides more compute resources per cluster.
+
+For standard Gen1 warehouses, each successive size approximately doubles the compute resources and credit consumption per full hour.
+
+### 11.9 Important distinctions
+
+| Concept | Meaning |
+|---|---|
+| Cloud Provider | Supplies underlying cloud infrastructure |
+| Snowflake | Manages the data platform and provisions resources |
+| Virtual Warehouse | Provides compute resources |
+| CPU | Executes processing operations |
+| Memory | Holds working data and intermediate results |
+| Storage Layer | Maintains persistent data |
+| Micro-partitions | Organize table data into storage units |
+| Metadata | Describes stored data and helps optimize queries |
+| MPP | Distributes query processing across compute nodes |
+| Micro-partition Pruning | Skips irrelevant micro-partitions |
+
+**Key takeaway:**
+
+Snowflake uses cloud infrastructure to provision independent compute clusters called Virtual Warehouses.
+
+These warehouses access data from centralized cloud storage, process it using CPU and memory, and return query results.
+
+This separation allows storage and compute to scale independently.
 **End of Module 01: Snowflake Fundamentals**
 
 Next module: Snowflake Databases, Schemas, Tables and Data Organization.
